@@ -1,0 +1,53 @@
+def vending_machine():
+    items = {
+        1: ("Soda", 1.50),
+        2: ("Chips", 1.00),
+        3: ("Candy", 0.75),
+        4: ("Water", 1.25)
+    }
+
+    balance = 0.0
+
+    print("Welcome to the Vending Machine!")
+
+    # Main machine loop (runs 5 times)
+    for session in range(5):
+        print("\n--- Menu ---")
+
+        # For loops
+        for key in items:
+            name, price = items[key]
+            print(f"{key}. {name} - ${price:.2f}")
+
+        print(f"Current Balance: ${balance:.2f}")
+        print("5. Insert Money")
+        print("6. Exit")
+
+        choice = input("Select an option: ")
+
+        if choice == "5":
+            amount = float(input("Insert money: $"))
+            balance += amount
+            print(f"New balance: ${balance:.2f}")
+
+        elif choice == "6":
+            print("Thank you! Goodbye!")
+            break
+
+        elif choice.isdigit() and int(choice) in items:
+            item_name, item_price = items[int(choice)]
+
+            if balance >= item_price:
+                balance -= item_price
+                print(f"Dispensing {item_name}...")
+                print(f"Remaining balance: ${balance:.2f}")
+            else:
+                print("Not enough money! Please insert more.")
+
+        else:
+            print("Invalid selection!")
+
+    print("Machine shutting down.")
+
+
+vending_machine()
